@@ -1698,3 +1698,9 @@ footer .foot{gap:5px}footer .foot article nav{gap:5px}
 footer .foot a{min-height:0!important;height:auto!important;padding:3px 0!important;line-height:1.35!important}
 main.page-apropos,main.main-favoris{padding-top:140px!important}
 @media(max-width:767px){main.page-apropos,main.main-favoris{padding-top:120px!important}}
+/* Hero accueil : espace ~20px sous header, tous formats */
+main{padding-top:72px!important}
+.hero{margin-top:20px!important}
+.hero-texte{max-width:min(760px,100%);box-sizing:border-box}
+.hero-texte h1,.hero-texte h3{overflow-wrap:break-word}
+@media(max-width:767px){main{padding-top:64px!important}.hero{margin-left:10px;margin-right:10px}}
