@@ -1673,3 +1673,4 @@ footer .foot{display:grid!important;grid-template-columns:1fr 1fr 1.4fr;gap:32px
 footer .foot article{width:auto!important;min-width:0}
 @media(max-width:1023px){footer .foot{grid-template-columns:1fr 1fr;gap:24px}}
 @media(max-width:767px){footer .foot{grid-template-columns:1fr;gap:18px;text-align:center}footer .foot article nav{align-items:center}}
+.search .cards{justify-content:flex-start}
