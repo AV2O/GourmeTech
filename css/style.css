@@ -1696,3 +1696,5 @@ footer .foot{gap:5px}footer .foot article nav{gap:5px}
 @media(max-width:767px){main{padding-top:84px!important}}
 
 footer .foot a{min-height:0!important;height:auto!important;padding:3px 0!important;line-height:1.35!important}
+main.page-apropos,main.main-favoris{padding-top:140px!important}
+@media(max-width:767px){main.page-apropos,main.main-favoris{padding-top:120px!important}}
