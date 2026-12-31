@@ -1616,3 +1616,17 @@ form input, .cards .card, .recipe { max-width: 100%; }
 }
 .form-group input:focus-visible, .form-group textarea:focus-visible, .form-group select:focus-visible { outline: 3px solid var(--orange-fonce); outline-offset: 2px; }
 body.dark .form-group input:focus-visible, body.dark .form-group textarea:focus-visible, body.dark .form-group select:focus-visible { outline-color: var(--orange); }
+
+/* Hero accueil */
+.hero{position:relative;max-width:1200px;margin:90px auto 24px;border-radius:20px;overflow:hidden;min-height:320px;display:flex;align-items:center}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,10,2,.82),rgba(20,10,2,.45))}
+.hero-texte{position:relative;z-index:1;color:#fff;padding:40px;max-width:640px}
+.hero-texte h1{font-size:clamp(1.8rem,4.5vw,3rem);line-height:1.2;margin:0 0 14px;color:#fff}
+.hero-texte p{font-size:1.1rem;line-height:1.6;margin:0;color:#fff}
+.hero-mots span{display:inline-block;opacity:0;transform:translateY(14px);animation:hero-mot .55s ease forwards}
+.hero-accent{color:#ffb25e}.hero-accent2{color:#ffd9a8}
+@keyframes hero-mot{to{opacity:1;transform:none}}
+.hero-mots span:nth-child(1){animation-delay:.05s}.hero-mots span:nth-child(2){animation-delay:.18s}.hero-mots span:nth-child(3){animation-delay:.31s}.hero-mots span:nth-child(4){animation-delay:.44s}.hero-mots span:nth-child(5){animation-delay:.57s}.hero-mots span:nth-child(6){animation-delay:.7s}.hero-mots span:nth-child(7){animation-delay:.83s}.hero-mots span:nth-child(8){animation-delay:.96s}.hero-mots span:nth-child(9){animation-delay:1.09s}.hero-mots span:nth-child(10){animation-delay:1.22s}.hero-mots span:nth-child(11){animation-delay:1.35s}.hero-mots span:nth-child(12){animation-delay:1.48s}.hero-mots span:nth-child(13){animation-delay:1.61s}.hero-mots span:nth-child(14){animation-delay:1.74s}
+@media(max-width:767px){.hero{min-height:260px;margin:80px 12px 18px}.hero-texte{padding:24px}}
+@media(prefers-reduced-motion:reduce){.hero-mots span{animation:none;opacity:1;transform:none}}
