@@ -1644,3 +1644,32 @@ footer .foot{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:32px;align-ite
 footer .foot article{min-width:0}
 @media(max-width:1023px){footer .foot{grid-template-columns:1fr 1fr;gap:24px}}
 @media(max-width:767px){footer .foot{grid-template-columns:1fr;gap:18px;text-align:center}footer .foot article nav{align-items:center}}
+
+/* ===== Retouches hero / recherche / filtres / footer (31 dec) ===== */
+/* Hero colle au header, peu de padding */
+main{margin-top:78px;padding-top:6px}
+.hero{margin:6px auto 14px;min-height:420px}
+.hero-texte{padding:30px 36px}
+.hero-texte h1{font-size:clamp(40px,6vw,64px)}
+.hero-texte h3{font-size:20px;line-height:1.5;font-weight:500;margin:0;color:#fff;max-width:560px}
+@media(max-width:1023px){.hero{min-height:350px}.hero-texte{padding:24px 28px}.hero-texte h3{font-size:18px}}
+@media(max-width:767px){main{margin-top:70px}.hero{margin:6px 10px 12px;min-height:320px}.hero-texte{padding:20px}.hero-texte h1{font-size:clamp(30px,8.5vw,40px)}.hero-texte h3{font-size:16px}}
+/* Recherche lisible */
+#recherche-recette{font-size:18px!important;padding:14px 18px!important;height:auto;min-height:52px}
+#recherche-recette::placeholder{font-size:18px;opacity:1}
+.search form button{font-size:17px;min-height:52px}
+/* Filtres resserres, boxes a la taille du texte */
+.search .cards{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;width:auto;margin:0;padding:4px 8px}
+.search .cards .card{width:fit-content;min-width:0;max-width:100%;padding:14px 18px;gap:6px;border-radius:10px}
+.search .card h2{font-size:18px;margin:0 0 6px;white-space:nowrap}
+.search .box{display:flex;flex-direction:column;gap:2px;max-width:none}
+.search .box div{display:flex;align-items:center;gap:8px;min-height:38px}
+.search .box label{font-size:16px;padding:6px 0;white-space:nowrap;cursor:pointer}
+.search .box input[type="checkbox"]{width:18px;height:18px;flex-shrink:0}
+@media(max-width:767px){.search .cards{justify-content:center}.search .cards .card{flex:1 1 150px}.search .card h2,.search .box label{white-space:normal}}
+/* Footer : 3 colonnes sur la meme ligne en desktop, toutes pages */
+footer{align-items:stretch}
+footer .foot{display:grid!important;grid-template-columns:1fr 1fr 1.4fr;gap:32px;align-items:start;width:100%;max-width:1200px;margin:0 auto;padding:0}
+footer .foot article{width:auto!important;min-width:0}
+@media(max-width:1023px){footer .foot{grid-template-columns:1fr 1fr;gap:24px}}
+@media(max-width:767px){footer .foot{grid-template-columns:1fr;gap:18px;text-align:center}footer .foot article nav{align-items:center}}
