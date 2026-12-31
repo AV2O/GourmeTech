@@ -1675,3 +1675,6 @@ footer .foot article{width:auto!important;min-width:0}
 @media(max-width:767px){footer .foot{grid-template-columns:1fr;gap:18px;text-align:center}footer .foot article nav{align-items:center}}
 .search .cards{justify-content:flex-start}
 .favori-btn{font-size:30px!important;width:52px;height:52px;min-width:52px;min-height:52px;line-height:1}
+.search{align-items:flex-start!important;text-align:left}
+.search .cards{justify-content:flex-start!important;margin-left:0!important;margin-right:auto!important;width:100%}
+.favori-btn{display:inline-flex!important;align-items:center;justify-content:center;padding:0!important}
