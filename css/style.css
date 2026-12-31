@@ -1499,3 +1499,8 @@ img,video{max-width:100%;height:auto}
 .galery figcaption{position:static;opacity:1;visibility:visible;padding:10px 4px;font-weight:600;text-align:center}
 @media(max-width:1023px){.galery{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.galery{grid-template-columns:1fr}.galery img{height:210px}}
+
+/* Recherche + placeholders */
+#recherche-recette{padding:12px 18px!important;font-size:1rem}
+#form-ajout input::placeholder,#form-ajout textarea::placeholder{font-size:1.05rem;opacity:.65}
+#form-ajout input,#form-ajout select,#form-ajout textarea{font-size:1.05rem;padding:14px 16px}
