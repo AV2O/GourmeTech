@@ -1472,3 +1472,22 @@ footer{flex-shrink:0;margin-top:auto}
 #form-ajout .btn-primary{padding:14px;border:0;border-radius:999px;background:var(--orange);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
 #form-ajout .btn-primary:hover{filter:brightness(1.08)}
 @media(max-width:640px){#form-ajout{grid-template-columns:1fr}.page-ajouter .contact{padding:24px}}
+
+/* ===== Responsive tous appareils ===== */
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden}
+img,video{max-width:100%;height:auto}
+.foot{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:767px){
+  header{gap:.6rem;padding:.7rem}
+  .page-ajouter{padding:100px 14px 40px}
+  .page-ajouter h2{font-size:1.55rem}
+  .foot{grid-template-columns:1fr;gap:14px;text-align:left}
+  footer{padding:20px 16px}
+  .container-recipe{grid-template-columns:1fr!important;padding:0 14px}
+  main{padding-left:0;padding-right:0}
+}
+@media(min-width:768px) and (max-width:1023px){
+  .container-recipe{grid-template-columns:repeat(2,1fr)!important}
+  .page-ajouter{padding:110px 24px 50px}
+}
