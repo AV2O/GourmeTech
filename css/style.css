@@ -1451,3 +1451,24 @@ body.dark .form-group select { background: var(--bg-secondary); color: var(--tex
 .page-404 h2 { font-size: 3rem; margin: 1.5rem 0; }
 .page-404 p { font-size: 1.8rem; margin-bottom: 2.5rem; }
 .lien-404 { text-decoration: none; display: inline-block; }
+
+/* ===== Footer collé en bas + page Ajouter ===== */
+html,body{min-height:100%}
+body{display:flex;flex-direction:column;min-height:100vh;margin:0}
+main{flex:1 0 auto;width:100%}
+footer{flex-shrink:0;margin-top:auto}
+.page-ajouter{padding:120px 20px 60px}
+.page-ajouter .container-apropos{max-width:760px;margin:0 auto}
+.page-ajouter .contact{background:var(--bg-secondary);border:1px solid var(--border);border-radius:18px;padding:36px;box-shadow:0 10px 30px var(--shadow)}
+.page-ajouter h2{margin:0 0 8px;font-size:2rem}
+.intro-ajouter{opacity:.75;margin:0 0 26px}
+#form-ajout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#form-ajout .form-group{display:flex;flex-direction:column;gap:7px;margin:0}
+#form-ajout .form-group:first-child,#form-ajout .form-group:nth-child(6),#form-ajout .form-group:nth-child(7),#form-ajout .btn-primary{grid-column:1/-1}
+#form-ajout label{font-weight:600}
+#form-ajout input,#form-ajout select,#form-ajout textarea{padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg-primary);color:var(--text-primary);font:inherit;width:100%;box-sizing:border-box}
+#form-ajout input:focus,#form-ajout select:focus,#form-ajout textarea:focus{outline:2px solid var(--orange);border-color:transparent}
+#form-ajout .error{color:#d33;font-size:.85rem;min-height:1em}
+#form-ajout .btn-primary{padding:14px;border:0;border-radius:999px;background:var(--orange);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
+#form-ajout .btn-primary:hover{filter:brightness(1.08)}
+@media(max-width:640px){#form-ajout{grid-template-columns:1fr}.page-ajouter .contact{padding:24px}}
