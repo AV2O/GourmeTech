@@ -1435,3 +1435,19 @@ input[type="checkbox"]+label {
         grid-template-rows: repeat(6, auto);
     }
 }
+/* ===== CORRECTIFS DÉMO 2026 ===== */
+.nav ul a.actif { color: var(--orange); font-weight: bold; }
+.nav ul a.actif::after { transform: scaleX(1); }
+.titre-page { font-size: 3.2rem; text-align: center; margin: 3rem 0 1rem; color: var(--text-primary); }
+.aucun-resultat { font-size: 1.8rem; text-align: center; padding: 4rem 2rem; color: var(--text-primary); }
+.intro-ajouter { font-size: 1.6rem; margin-bottom: 2rem; color: var(--text-primary); }
+.form-group select { width: 100%; padding: 1rem; font-size: 1.6rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-primary); color: var(--text-primary); }
+body.dark .form-group select { background: var(--bg-secondary); color: var(--text-primary); }
+.btn-favori-fiche { display: inline-block; margin-top: 1.5rem; padding: 1rem 2rem; font-size: 1.6rem; border: none; border-radius: 8px; background: var(--orange); color: #fff; cursor: pointer; }
+.btn-favori-fiche:hover { opacity: .9; }
+.note-confirmation { font-size: 1.5rem; margin-top: .8rem; color: var(--orange); min-height: 2rem; }
+.page-404 { text-align: center; padding: 6rem 2rem; color: var(--text-primary); }
+.page-404 .code-404 { font-size: 9rem; font-weight: bold; color: var(--orange); line-height: 1; }
+.page-404 h2 { font-size: 3rem; margin: 1.5rem 0; }
+.page-404 p { font-size: 1.8rem; margin-bottom: 2.5rem; }
+.lien-404 { text-decoration: none; display: inline-block; }

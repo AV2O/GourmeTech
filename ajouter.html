@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter une recette — GourmeTech</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="JS/scripts.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <div class="logo-G"><a href="index.html">G</a></div>
+            <h1><a href="index.html">GourmeTech</a></h1>
+        </div>
+        <nav class="nav">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="ajouter.html">Ajouter une recette</a></li>
+                <li><a href="favoris.html">Mes favoris</a></li>
+                <li><a href="a-propos.html">À propos</a></li>
+            </ul>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Changer thème">
+                <span class="toggle-sun">☀️</span>
+                <span class="toggle-moon">🌙</span>
+                <span class="toggle-circle"></span>
+            </button>
+            <button class="burger-menu" id="burgerMenu" aria-label="Menu">
+                <span class="line-burger"></span>
+                <span class="line-burger"></span>
+                <span class="line-burger"></span>
+            </button>
+        </nav>
+    </header>
+    <main class="page-ajouter">
+        <div class="container-apropos">
+            <section class="contact" aria-labelledby="ajouter-title">
+                <h2 id="ajouter-title">Ajouter une recette</h2>
+                <p class="intro-ajouter">Votre recette est enregistrée sur cet appareil et apparaît aussitôt sur l'accueil.</p>
+                <form id="form-ajout" novalidate>
+                    <div class="form-group"><label for="ajout-nom">Nom de la recette *</label><input type="text" id="ajout-nom" required placeholder="Ex. Pâtes à la carbonara"><span class="error"></span></div>
+                    <div class="form-group"><label for="ajout-categorie">Catégorie *</label><select id="ajout-categorie"><option value="entree">Entrée</option><option value="plat" selected>Plat</option><option value="dessert">Dessert</option></select></div>
+                    <div class="form-group"><label for="ajout-temps">Temps de préparation (minutes) *</label><input type="number" id="ajout-temps" min="1" max="600" required placeholder="Ex. 30"><span class="error"></span></div>
+                    <div class="form-group"><label for="ajout-difficulte">Difficulté *</label><select id="ajout-difficulte"><option value="facile">Facile</option><option value="moyen" selected>Moyen</option><option value="difficile">Difficile</option></select></div>
+                    <div class="form-group"><label for="ajout-personnes">Nombre de personnes</label><input type="number" id="ajout-personnes" min="1" max="50" value="4"></div>
+                    <div class="form-group"><label for="ajout-ingredients">Ingrédients (un par ligne) *</label><textarea id="ajout-ingredients" rows="5" required placeholder="200 g de pâtes&#10;2 œufs&#10;100 g de parmesan"></textarea><span class="error"></span></div>
+                    <div class="form-group"><label for="ajout-etapes">Préparation (une étape par ligne) *</label><textarea id="ajout-etapes" rows="5" required placeholder="Cuire les pâtes&#10;Mélanger les œufs et le parmesan&#10;Assembler et servir"></textarea><span class="error"></span></div>
+                    <button type="submit" class="btn-primary">Publier ma recette</button>
+                </form>
+            </section>
+        </div>
+    </main>
+    <footer> class="foot-recipe">
+        <hr>
+        <div class="foot">
+            <article>
+                <h2>Navigation</h2>
+                <nav>
+                    <a href="index.html">Accueil</a>
+                    <a href="ajouter.html">Ajouter une recette</a>
+                    <a href="favoris.html">Mes Favoris</a>
+                    <a href="a-propos.html">À propos</a>
+                </nav>
+            </article>
+            <article>
+                <h2>À propos de GourmeTech</h2>
+                <p>GourmeTech est une plateforme de recettes culinaires interactive développée dans le cadre d'un projet
+                    pédagogique.</p>
+            </article>
+        </div>
+        <hr>
+        <p>&copy; 2026 GourmeTech - Tous droits réservés</p>
+    </footer>
+</body>
+
+</html>

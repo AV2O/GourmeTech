@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GourmeTech</title>
+    <title>GourmeTech — Recettes culinaires</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="JS/scripts.js" defer></script>
 </head>
@@ -20,7 +20,7 @@
         <nav class="nav" aria-label="Navigation principale">
             <ul>
                 <li><a href="index.html">Accueil</a></li>
-                <li><a href="recette.html">Ajouter une recette</a></li>
+                <li><a href="ajouter.html">Ajouter une recette</a></li>
                 <li><a href="favoris.html">Mes favoris</a></li>
                 <li><a href="a-propos.html">À propos</a></li>
             </ul>
@@ -72,7 +72,7 @@
                             <label for="rapide">Rapide (&lt;30 min)</label>
                         </div>
                         <div>
-                            <input type="checkbox" name="moyen-time" id="moyen-time" data-time="moyen-time">
+                            <input type="checkbox" name="moyen-time" id="moyen-time" data-time="moyen">
                             <label for="moyen-time">Moyen (30-60 min)</label>
                         </div>
                         <div>
@@ -100,42 +100,9 @@
                 </article>
             </div>
         </div>
-        <!-- recette -->
-        <div class="container-recipe">
-            <article class="recipe" data-id="1" data-categorie="dessert" data-temps="moyen" data-difficulte="facile">
-                <img src="assets/images/tarte_aux_pommes.jpg" alt="tarte aux pommes">
-                <button class="favori-btn" aria-label="Ajouter aux favoris">❤️</button>
-                <h2>Tarte aux pommes</h2>
-                <div>
-                    <p>Dessert</p>
-                    <p>60 min</p>
-                    <p>Facile</p>
-                </div>
-                <a href="recette.html" title="Voir la recette complète de Tarte aux pommes">Voir la recette</a>
-            </article>
-            <article class="recipe" data-id="2" data-categorie="plat" data-temps="moyen" data-difficulte="moyen">
-                <img src="assets/images/ratatouille.jpg" alt="Ratatouille provençale">
-                <button class="favori-btn" aria-label="Ajouter aux favoris">❤️</button>
-                <h2>Ratatouille provençale</h2>
-                <div>
-                    <p>Plat</p>
-                    <p>45 min</p>
-                    <p>Moyen</p>
-                </div>
-                <a href="recette.html" title="Voir la recette complète de le Ratatouille provençale">Voir la recette</a>
-            </article>
-            <article class="recipe" data-id="3" data-categorie="entree" data-temps="rapide" data-difficulte="facile">
-                <img src="assets/images/Veloute.jpg" alt="Velouté de potiron">
-                <button class="favori-btn" aria-label="Ajouter aux favoris">❤️</button>
-                <h2>Velouté de potiron</h2>
-                <div>
-                    <p>Entrée</p>
-                    <p>30 min</p>
-                    <p>Facile</p>
-                </div>
-                <a href="recette.html" title="Voir la recette complète du Velouté de potiron">Voir la recette</a>
-            </article>
-        </div>
+        <!-- recettes (générées par JS depuis les données) -->
+        <div class="container-recipe" id="liste-recettes"></div>
+        <p class="aucun-resultat" id="aucun-resultat" hidden>Aucune recette ne correspond à votre recherche. Essayez un autre mot ou décochez un filtre.</p>
     </main>
     <!-- footer -->
     <footer>
@@ -145,7 +112,7 @@
                 <h2>Navigation</h2>
                 <nav>
                     <a href="index.html">Accueil</a>
-                    <a href="recette.html">Ajouter une recette</a>
+                    <a href="ajouter.html">Ajouter une recette</a>
                     <a href="favoris.html">Mes Favoris</a>
                     <a href="a-propos.html">À propos</a>
                 </nav>
@@ -157,7 +124,7 @@
             </article>
         </div>
         <hr>
-        <p>&copy; GourmeTech - Tous droits réservés</p>
+        <p>&copy; 2026 GourmeTech - Tous droits réservés</p>
     </footer>
 </body>
 
