@@ -3,36 +3,42 @@ const RECETTES = [
   {
     id: "1", nom: "Tarte aux pommes", categorie: "dessert", temps: 60,
     difficulte: "facile", personnes: 4, image: "assets/images/tarte_aux_pommes.jpg",
+    galerie: [{src: "https://www.la-ptitecocotte.fr/wp-content/uploads/2026/09/Tarte-aux-pommes-recette-de-maman-secrets-pour-une-pate-brisee-reussie-1024x683.jpg", legende: "Étape 1 : la pâte brisée et les pommes"}, {src: "https://lesrecettesdemelanie.com/wp-content/uploads/2020/04/tarte-pommes-58-les-recettes-de-melanie-photographie-culinaire-1600x1068.jpg", legende: "Étape 2 : les tranches de pommes disposées sur la pâte"}, {src: "https://www.les-castels.co.uk/fileadmin/_processed_/f/9/csm_tarte-aux-pommes-2-1024x683_604e3ea8ea.jpg", legende: "Étape 3 : la tarte dorée, prête à servir"}],
     ingredients: ["6 pommes (Golden ou Granny Smith)", "200 g de compote de pommes", "50 g de sucre de canne", "1 c. à café de cannelle en poudre", "1 pâte brisée"],
     etapes: ["Préchauffer le four à 180 °C (thermostat 6).", "Étaler la pâte brisée dans un moule à tarte et la piquer à la fourchette.", "Étaler la compote de pommes sur la pâte.", "Éplucher et couper les pommes en tranches fines, puis les disposer sur la compote.", "Saupoudrer de sucre et de cannelle.", "Enfourner 35 minutes jusqu'à ce que la pâte soit dorée.", "Laisser refroidir avant de servir."]
   },
   {
     id: "2", nom: "Ratatouille provençale", categorie: "plat", temps: 45,
     difficulte: "moyen", personnes: 4, image: "assets/images/ratatouille.jpg",
+    galerie: [{src: "https://labelaure.fr/wp-content/uploads/2026/06/Decouvrez-la-recette-authentique-de-la-ratatouille-provencale-faite-maison-3.jpg", legende: "Étape 1 : les légumes du soleil préparés"}, {src: "https://recettesdeluxe.com/wp-content/uploads/2026/06/Ratatouille-traditionnelle.webp", legende: "Étape 2 : les légumes qui mijotent à feu doux"}, {src: "https://danslebol.fr/wp-content/uploads/2026/10/ddd.webp", legende: "Étape 3 : la ratatouille servie, bien fondante"}],
     ingredients: ["2 courgettes", "1 aubergine", "2 poivrons", "4 tomates", "1 oignon", "2 gousses d'ail", "Huile d'olive", "Herbes de Provence", "Sel et poivre"],
     etapes: ["Couper tous les légumes en dés réguliers.", "Faire revenir l'oignon et l'ail dans l'huile d'olive.", "Ajouter les poivrons et l'aubergine, cuire 10 minutes.", "Ajouter les courgettes et les tomates.", "Assaisonner, couvrir et laisser mijoter 25 minutes à feu doux.", "Servir chaud ou tiède."]
   },
   {
     id: "3", nom: "Velouté de potiron", categorie: "entree", temps: 30,
     difficulte: "facile", personnes: 4, image: "assets/images/Veloute.jpg",
+    galerie: [{src: "https://www.maspatule.com/blog/wp-content/uploads/2021/10/veloute-potimarron-1.jpg", legende: "Étape 1 : le potiron coupé en cubes"}, {src: "https://flexigourmet.fr/wp-content/uploads/2026/09/soupe-au-potiron-grand-mere-768x512.webp", legende: "Étape 2 : la cuisson dans le bouillon"}, {src: "https://foodandcuisine.com/wp-content/uploads/2025/11/1762906352-veloute-de-potiron-facile-recette-gourmande-et-rapide-1024x576.jpg", legende: "Étape 3 : le velouté mixé, servi bien chaud"}],
     ingredients: ["800 g de potiron", "1 oignon", "1 pomme de terre", "75 cl de bouillon de légumes", "10 cl de crème fraîche", "Sel, poivre et muscade"],
     etapes: ["Éplucher et couper le potiron et la pomme de terre en cubes.", "Faire revenir l'oignon émincé dans un peu de beurre.", "Ajouter les légumes et le bouillon.", "Cuire 20 minutes jusqu'à ce que le potiron soit tendre.", "Mixer finement, ajouter la crème et assaisonner.", "Servir bien chaud."]
   },
   {
     id: "4", nom: "Bœuf bourguignon", categorie: "plat", temps: 150,
     difficulte: "difficile", personnes: 6, image: "assets/images/boeuf-bourguignon.svg",
+    galerie: [{src: "https://mitonner.fr/wp-content/uploads/2026/02/Decouvrez-la-methode-infaillible-pour-reussir-votre-boeuf-bourguignon-a-chaque-fois-2.jpg", legende: "Étape 1 : la viande marinée au vin rouge"}, {src: "https://www.kareho.fr/assets/images/recettes/rich-boeuf-bourguignon-in-a-rustic-dutch-oven.jpg", legende: "Étape 2 : le mijotage en cocotte"}, {src: "https://www.tirebouchons.fr/wp-content/uploads/2025/12/1766466443-boeuf-bourguignon-delice-mijote-incontournable-1024x590.jpg", legende: "Étape 3 : le bœuf bourguignon servi, sauce nappante"}],
     ingredients: ["1 kg de bœuf à mijoter", "75 cl de vin rouge de Bourgogne", "200 g de lardons", "250 g de champignons de Paris", "4 carottes", "2 oignons", "2 gousses d'ail", "1 bouquet garni", "Farine, sel et poivre"],
     etapes: ["Faire mariner la viande dans le vin avec les oignons et le bouquet garni, au moins 2 heures.", "Égoutter la viande et la faire dorer dans une cocotte.", "Ajouter les lardons, les carottes et l'ail.", "Saupoudrer de farine, puis verser la marinade.", "Laisser mijoter 2 h 30 à feu très doux.", "Ajouter les champignons 30 minutes avant la fin.", "Servir avec des pommes de terre vapeur."]
   },
   {
     id: "5", nom: "Salade de chèvre chaud", categorie: "entree", temps: 15,
     difficulte: "facile", personnes: 2, image: "assets/images/salade-chevre.svg",
+    galerie: [{src: "https://www.healthyfoodcreation.fr/wp-content/uploads/2021/06/IMG_0054-scaled.jpg", legende: "Étape 1 : les ingrédients, salade et chèvre"}, {src: "https://www.healthyfoodcreation.fr/wp-content/uploads/2021/06/IMG_0056-683x1024.jpg", legende: "Étape 2 : les toasts de chèvre passés sous le gril"}, {src: "https://labelaure.fr/wp-content/uploads/2026/04/Salade-de-Chevre-Chaud-une-recette-delicieuse-et-rapide-a-realiser-1-1024x572.jpg", legende: "Étape 3 : dressage, noix et filet de miel"}],
     ingredients: ["1 salade verte", "4 tranches de fromage de chèvre", "4 tranches de pain", "Quelques noix", "Miel", "Vinaigrette au vinaigre balsamique"],
     etapes: ["Déposer le fromage de chèvre sur les tranches de pain.", "Passer sous le gril du four 5 minutes.", "Disposer la salade dans les assiettes et l'assaisonner.", "Poser les toasts chauds sur la salade.", "Ajouter les noix et un filet de miel, puis servir aussitôt."]
   },
   {
     id: "6", nom: "Fondant au chocolat", categorie: "dessert", temps: 45,
     difficulte: "moyen", personnes: 6, image: "assets/images/fondant-chocolat.svg",
+    galerie: [{src: "https://www.lapetitecasserole.com/wp-content/uploads/preparation-fondant-chocolat-ramequins-fr-scaled.webp", legende: "Étape 1 : la pâte au chocolat dans les ramequins"}, {src: "https://operation-chocolate.webdev-cf2m.be/assets/images/recipes/fondant-au-chocolat/step-05.webp", legende: "Étape 2 : la cuisson, cœur fondant"}, {src: "https://momycuisine.com/wp-content/uploads/2026/10/ramequins-fondants-chocolat-pate-lisse.jpg", legende: "Étape 3 : le fondant démoulé, prêt à déguster"}],
     ingredients: ["200 g de chocolat noir", "150 g de beurre", "150 g de sucre", "3 œufs", "60 g de farine", "1 pincée de sel"],
     etapes: ["Préchauffer le four à 180 °C.", "Faire fondre le chocolat et le beurre au bain-marie.", "Battre les œufs avec le sucre jusqu'à ce que le mélange blanchisse.", "Incorporer le chocolat fondu, puis la farine et le sel.", "Verser dans un moule beurré.", "Enfourner 20 minutes : le cœur doit rester fondant.", "Laisser tiédir avant de démouler."]
   }
@@ -192,7 +198,12 @@ document.addEventListener("DOMContentLoaded", function () {
         <section class="ingredients"><h2>Ingrédients :</h2><ul>${r.ingredients.map((i) => `<li>${echapper(i)}</li>`).join("")}</ul></section>
         <section class="preparation"><h2>Préparation :</h2><ol>${r.etapes.map((e) => `<li>${echapper(e)}</li>`).join("")}</ol></section>
       </div>`;
-      if (String(r.id) === "1") document.getElementById("galerie-tarte").hidden = false;
+      const galerie = document.getElementById("galerie-recette");
+      if (galerie && Array.isArray(r.galerie) && r.galerie.length) {
+        galerie.querySelector(".galery").innerHTML = r.galerie.map((g) =>
+          `<figure class="photo-cv"><img src="${g.src}" alt="${echapper(g.legende)}" loading="lazy" referrerpolicy="no-referrer"><figcaption>${echapper(g.legende)}</figcaption></figure>`).join("");
+        galerie.hidden = false;
+      }
 
       const coeur = fiche.querySelector(".favori-btn");
       const boutonFavori = document.getElementById("btn-favori-fiche");
