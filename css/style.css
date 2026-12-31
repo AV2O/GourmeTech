@@ -1630,3 +1630,17 @@ body.dark .form-group input:focus-visible, body.dark .form-group textarea:focus-
 .hero-mots span:nth-child(1){animation-delay:.05s}.hero-mots span:nth-child(2){animation-delay:.18s}.hero-mots span:nth-child(3){animation-delay:.31s}.hero-mots span:nth-child(4){animation-delay:.44s}.hero-mots span:nth-child(5){animation-delay:.57s}.hero-mots span:nth-child(6){animation-delay:.7s}.hero-mots span:nth-child(7){animation-delay:.83s}.hero-mots span:nth-child(8){animation-delay:.96s}.hero-mots span:nth-child(9){animation-delay:1.09s}.hero-mots span:nth-child(10){animation-delay:1.22s}.hero-mots span:nth-child(11){animation-delay:1.35s}.hero-mots span:nth-child(12){animation-delay:1.48s}.hero-mots span:nth-child(13){animation-delay:1.61s}.hero-mots span:nth-child(14){animation-delay:1.74s}
 @media(max-width:767px){.hero{min-height:260px;margin:80px 12px 18px}.hero-texte{padding:24px}}
 @media(prefers-reduced-motion:reduce){.hero-mots span{animation:none;opacity:1;transform:none}}
+
+/* Hero plus grand + footer 3 colonnes */
+.hero{min-height:460px}
+.hero-img{object-position:center center}
+.hero::after{background:linear-gradient(90deg,rgba(20,10,2,.78) 0%,rgba(20,10,2,.45) 55%,rgba(20,10,2,.12) 100%)}
+.hero-texte{max-width:760px;padding:56px}
+.hero-texte h1{font-size:clamp(2.5rem,6vw,4.4rem);line-height:1.12;font-weight:800}
+.hero-texte p{font-size:1.25rem;max-width:560px}
+@media(max-width:1023px){.hero{min-height:380px}.hero-texte{padding:40px}.hero-texte h1{font-size:clamp(2.1rem,5.5vw,3.2rem)}}
+@media(max-width:767px){.hero{min-height:340px}.hero-texte{padding:28px 22px}.hero-texte h1{font-size:clamp(1.9rem,8.5vw,2.5rem)}.hero-texte p{font-size:1.05rem}}
+footer .foot{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:32px;align-items:start;width:100%;max-width:1200px;margin:0 auto}
+footer .foot article{min-width:0}
+@media(max-width:1023px){footer .foot{grid-template-columns:1fr 1fr;gap:24px}}
+@media(max-width:767px){footer .foot{grid-template-columns:1fr;gap:18px;text-align:center}footer .foot article nav{align-items:center}}
