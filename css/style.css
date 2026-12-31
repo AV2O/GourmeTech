@@ -1521,3 +1521,12 @@ img,video{max-width:100%;height:auto}
 .form-group.checkbox label,.form-checkbox label{font-size:.95rem;line-height:1.45;cursor:pointer}
 @media(max-width:767px){.page-legale{padding:100px 16px 40px}.legale-contenu h1{font-size:1.6rem}.legale-contenu h2{font-size:1.25rem}}
 @media(min-width:768px) and (max-width:1023px){.page-legale{padding:110px 24px 50px}}
+
+/* Liens légaux footer + phrase RGPD */
+footer .liens-legaux{text-align:center;margin:10px 0 4px;font-size:1rem}
+footer .liens-legaux a{color:var(--orange,#e67e22);text-decoration:underline;font-weight:600}
+footer>p{text-align:center}
+.form-group.checkbox{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.form-group.checkbox input[type="checkbox"]{width:16px;height:16px;min-width:16px;margin-top:4px;flex-shrink:0}
+.form-group.checkbox label{flex:1;min-width:0;line-height:1.5;overflow-wrap:break-word}
+.form-group.checkbox .error{flex-basis:100%}
