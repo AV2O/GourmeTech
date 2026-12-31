@@ -1678,3 +1678,5 @@ footer .foot article{width:auto!important;min-width:0}
 .search{align-items:flex-start!important;text-align:left}
 .search .cards{justify-content:flex-start!important;margin-left:0!important;margin-right:auto!important;width:100%}
 .favori-btn{display:inline-flex!important;align-items:center;justify-content:center;padding:0!important}
+
+footer .foot{gap:16px}footer .foot article nav{gap:4px}footer .foot article h2{margin:0 0 8px}footer{padding-top:20px;padding-bottom:14px}footer hr{margin:10px 0}
