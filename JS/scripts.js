@@ -301,7 +301,12 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!email.value.trim()) { email.parentNode.querySelector(".error").textContent = "Email obligatoire"; ok = false; }
       else if (!email.value.includes("@")) { email.parentNode.querySelector(".error").textContent = "Email invalide"; ok = false; }
       if (!consent.checked) { consent.parentNode.querySelector(".error").textContent = "RGPD obligatoire"; ok = false; }
-      if (ok) { alert("Votre message a bien été envoyé !"); form.reset(); }
+      if (ok) {
+        const data = new URLSearchParams(new FormData(form)).toString();
+        fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: data })
+          .then(() => { document.getElementById("contact-succes").hidden = false; form.reset(); })
+          .catch(() => alert("Envoi impossible, réessayez."));
+      }
     });
   }
 });
