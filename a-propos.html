@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="À propos de GourmeTech, plateforme de recettes culinaires interactive : présentation, contact et questions fréquentes.">
+    <meta name="theme-color" content="#a8540a">
     <title>À propos — GourmeTech</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="JS/scripts.js" defer></script>
@@ -11,35 +13,36 @@
 </head>
 
 <body>
+    <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
     <header>
         <div class="logo">
-            <div class="logo-G"><a href="index.html">G</a></div>
-            <h1><a href="index.html">GourmeTech</a></h1>
+            <div class="logo-G" aria-hidden="true">G</div>
+            <p class="logo-nom"><a href="index.html" aria-label="GourmeTech — retour à l'accueil">GourmeTech</a></p>
         </div>
-        <nav class="nav">
-            <ul>
+        <nav class="nav" aria-label="Navigation principale">
+            <ul id="menu-principal">
                 <li><a href="index.html">Accueil</a></li>
                 <li><a href="ajouter.html">Ajouter une recette</a></li>
                 <li><a href="favoris.html">Mes favoris</a></li>
                 <li><a href="a-propos.html">À propos</a></li>
             </ul>
-            <button id="theme-toggle" class="theme-toggle" aria-label="Changer thème">
-                <span class="toggle-sun">☀️</span>
-                <span class="toggle-moon">🌙</span>
-                <span class="toggle-circle"></span>
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Activer le thème sombre" aria-pressed="false">
+                <span class="toggle-sun" aria-hidden="true">☀️</span>
+                <span class="toggle-moon" aria-hidden="true">🌙</span>
+                <span class="toggle-circle" aria-hidden="true"></span>
             </button>
-            <button class="burger-menu" id="burgerMenu" aria-label="Menu">
-                <span class="line-burger"></span>
-                <span class="line-burger"></span>
-                <span class="line-burger"></span>
+            <button type="button" class="burger-menu" id="burgerMenu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal">
+                <span class="line-burger" aria-hidden="true"></span>
+                <span class="line-burger" aria-hidden="true"></span>
+                <span class="line-burger" aria-hidden="true"></span>
             </button>
         </nav>
     </header>
     <!-- À PROPOS -->
-    <main class="page-apropos">
+    <main id="contenu" tabindex="-1" class="page-apropos">
         <div class="container-apropos">
             <section class="presentation" aria-labelledby="apropos-title">
-                <h2 id="apropos-title">À propos de GourmeTech</h2>
+                <h1 id="apropos-title">À propos de GourmeTech</h1>
                 <p>GourmeTech est une plateforme de recettes culinaires interactive développée dans le cadre d'un projet
                     pédagogique de formation développeur web.</p>
                 <div class="features">
@@ -62,29 +65,29 @@
                 <h2 id="contact-title">Contactez-nous</h2>
                 <form id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
                     <input type="hidden" name="form-name" value="contact">
-                    <p hidden><label>Ne pas remplir : <input name="bot-field"></label></p>
+                    <p hidden aria-hidden="true"><label>Ne pas remplir : <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
                     <div class="form-group">
                         <label for="nom">Nom *</label>
-                        <input type="text" id="nom" name="nom" required placeholder="Votre nom">
-                        <span class="error"></span>
+                        <input type="text" id="nom" name="nom" autocomplete="name" required aria-describedby="erreur-nom" placeholder="Votre nom">
+                        <span class="error" id="erreur-nom"></span>
                     </div>
                     <div class="form-group">
                         <label for="email">Email *</label>
-                        <input type="email" id="email" name="email" required placeholder="Votre email">
-                        <span class="error"></span>
+                        <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="erreur-email" placeholder="Votre email">
+                        <span class="error" id="erreur-email"></span>
                     </div>
                     <div class="form-group">
                         <label for="message">Message *</label>
-                        <textarea id="message" name="message" required placeholder="Votre message"></textarea>
-                        <span class="error"></span>
+                        <textarea id="message" name="message" required aria-describedby="erreur-message" placeholder="Votre message"></textarea>
+                        <span class="error" id="erreur-message"></span>
                     </div>
                     <div class="form-group checkbox">
-                        <input type="checkbox" id="consentement" name="consentement" required>
+                        <input type="checkbox" id="consentement" name="consentement" required aria-describedby="erreur-consentement">
                         <label for="consentement">J'accepte le traitement de mes données pour répondre à ma demande, conformément à la <a href="politique-confidentialite.html">politique de confidentialité</a> et au <a href="rgpd.html">RGPD</a> *</label>
-                        <span class="error"></span>
+                        <span class="error" id="erreur-consentement"></span>
                     </div>
                     <button type="submit" class="btn-primary">Envoyer</button>
-                    <p class="form-succes" id="contact-succes" hidden>Votre message a bien été envoyé !</p>
+                    <p class="form-succes" id="contact-succes" role="status" hidden>Votre message a bien été envoyé !</p>
                 </form>
             </section>
             <!-- FAQ -->
@@ -113,7 +116,7 @@
         <div class="foot">
             <article>
                 <h2>Navigation</h2>
-                <nav>
+                <nav aria-label="Navigation du pied de page">
                     <a href="index.html">Accueil</a>
                     <a href="ajouter.html">Ajouter une recette</a>
                     <a href="favoris.html">Mes Favoris</a>
@@ -122,7 +125,7 @@
             </article>
             <article>
                 <h2>Informations légales</h2>
-                <nav>
+                <nav aria-label="Informations légales">
                     <a href="politique-confidentialite.html">Politique de confidentialité</a>
                     <a href="rgpd.html">RGPD</a>
                 </nav>

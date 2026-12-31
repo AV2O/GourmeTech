@@ -1409,7 +1409,7 @@ input[type="checkbox"]+label {
     }
 
     .foot {
-        width: 710;
+        width: 710px;
         gap: 10rem;
 
     }
@@ -1536,3 +1536,83 @@ footer{padding:26px 20px 16px}
 footer .foot{gap:20px;margin-bottom:12px}
 footer>p{margin:4px 0}
 footer hr{margin:12px 0}
+
+/* ===== Accessibilité / ARIA / contrastes (audit 2026) ===== */
+/* Orange foncé pour le texte et les boutons : #a8540a sur blanc = 5,3:1
+   (l'orange de marque #E67F22 reste pour le décoratif et le thème sombre, 6,6:1 sur #121212) */
+:root { --orange-fonce: #a8540a; --vert-fonce: #147a3d; --bleu-fonce: #1b6ca8; }
+body.dark { --colorFont: #e0e0e0; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.lien-evitement { position: absolute; left: 1rem; top: -100px; z-index: 2000; background: var(--orange-fonce); color: #fff; padding: 1.2rem 2rem; border-radius: 0 0 5px 5px; font-size: 1.6rem; font-weight: bold; text-decoration: none; }
+.lien-evitement:focus { top: 0; }
+:focus-visible { outline: 3px solid var(--orange-fonce); outline-offset: 2px; }
+body.dark :focus-visible { outline-color: var(--orange); }
+main:focus { outline: none; }
+
+/* Logo (le h1 est désormais le titre de chaque page) */
+.logo-nom a { color: var(--orange-fonce); font-size: 3rem; }
+body.dark .logo-nom a { color: var(--orange); }
+.logo-G { color: #fff; font-size: 2rem; }
+.presentation h1, .contact h1 { font-size: 2rem; font-weight: var(--bold); margin-bottom: 1.5rem; color: var(--text-primary); text-align: center; }
+.page-404 h1 { font-size: 3rem; margin: 1.5rem 0; }
+.page-404 .code-404 { color: var(--orange-fonce); }
+body.dark .page-404 .code-404 { color: var(--orange); }
+.page-recipe .recipe h1 { font-size: 1.6rem; padding-left: 1rem; }
+.page-recipe .notation h2 { text-align: center; margin: 1rem 0 0.5rem; color: var(--text-primary); font-size: 1.3rem; }
+.main-favoris, .page-apropos { padding-top: 100px; }
+
+/* Contrastes clair */
+.nav ul a.actif, footer article h2, .aucun-favori a, .note-confirmation, footer .liens-legaux a { color: var(--orange-fonce); }
+body.dark .nav ul a.actif, body.dark footer article h2, body.dark .aucun-favori a, body.dark .note-confirmation, body.dark footer .liens-legaux a { color: var(--orange); }
+footer article nav a:hover { color: var(--orange-fonce); }
+body.dark footer article nav a:hover { color: var(--orange); }
+form button, .recipe a, .btn-primary, .btn-favori-fiche, .page-recipe .recipe button:last-child, #form-ajout .btn-primary { background-color: var(--orange-fonce); }
+.faq-item summary:hover { background: var(--orange-fonce); color: #fff; }
+.recipe div p:nth-child(1) { background-color: var(--orange-fonce); }
+.recipe div p:nth-child(2) { background-color: var(--vert-fonce); }
+.recipe div p:nth-child(3) { background-color: var(--bleu-fonce); }
+.recipe div p { font-size: 1.2rem; }
+.error, #form-ajout .error { color: #b3261e; font-size: 1.3rem; }
+body.dark .error, body.dark #form-ajout .error { color: #ff8a80; }
+body.dark .form-succes { color: #4ade80; }
+.intro-ajouter, .legale-date { opacity: 1; color: var(--text-primary); }
+input::placeholder, textarea::placeholder { color: #595959; opacity: 1; }
+body.dark input::placeholder, body.dark textarea::placeholder { color: #bdbdbd; }
+.galery figcaption { color: var(--text-primary); background: transparent; text-shadow: none; }
+
+/* Étoiles : radios focusables au clavier (avant : display:none), nom accessible, focus visible */
+.page-recipe .notation .etoiles { position: relative; }
+.page-recipe .notation input { display: block !important; position: absolute; width: 44px; height: 44px; opacity: 0; margin: 0; cursor: pointer; }
+.page-recipe .notation label { color: #767676 !important; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+body.dark .page-recipe .notation label { color: #9ca3af !important; }
+.page-recipe .notation label:hover, .page-recipe .notation label:hover ~ label { color: #b45309 !important; }
+.page-recipe .notation input:checked + label, .page-recipe .notation input:checked + label ~ label { color: #b45309 !important; }
+body.dark .page-recipe .notation label:hover, body.dark .page-recipe .notation label:hover ~ label,
+body.dark .page-recipe .notation input:checked + label, body.dark .page-recipe .notation input:checked + label ~ label { color: #f59e0b !important; }
+.page-recipe .notation input:focus-visible + label { outline: 3px solid var(--orange-fonce); outline-offset: 2px; border-radius: 5px; }
+body.dark .page-recipe .notation input:focus-visible + label { outline-color: var(--orange); }
+
+/* Cibles tactiles >= 44px et débordements mobile */
+.burger-menu { width: 44px; height: 44px; align-items: center; justify-content: center; }
+form button { min-height: 44px; padding: 1rem 2rem; }
+.recipe a { min-height: 48px; }
+footer article nav a { display: flex; align-items: center; min-height: 44px; }
+.box div { min-height: 44px; }
+.box label { padding: 1rem 0; cursor: pointer; }
+input[type="checkbox"] { width: 20px; height: 20px; }
+.form-group.checkbox input[type="checkbox"], .form-checkbox input[type="checkbox"] { width: 20px; height: 20px; min-width: 20px; }
+form input, .cards .card, .recipe { max-width: 100%; }
+.recipe { width: min(350px, 100%); }
+#mes-favoris { height: auto; min-height: 300px; flex-wrap: wrap; }
+@media (max-width: 767px) {
+  .logo-nom a { font-size: 2.2rem; }
+  .cards .card, form input { width: 100%; }
+  .foot { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .recipe:hover, .logo:hover, #theme-toggle:hover, .burger-menu:hover, .btn-primary:hover, .faq-item summary:hover { transform: none; }
+}
+.form-group input:focus-visible, .form-group textarea:focus-visible, .form-group select:focus-visible { outline: 3px solid var(--orange-fonce); outline-offset: 2px; }
+body.dark .form-group input:focus-visible, body.dark .form-group textarea:focus-visible, body.dark .form-group select:focus-visible { outline-color: var(--orange); }

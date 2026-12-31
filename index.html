@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GourmeTech : recettes culinaires simples et gourmandes, recherche, filtres par catégorie, temps et difficulté, et favoris personnels.">
+    <meta name="theme-color" content="#a8540a">
     <title>GourmeTech — Recettes culinaires</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="JS/scripts.js" defer></script>
@@ -11,40 +13,42 @@
 </head>
 
 <body>
+    <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
     <header>
         <!-- logo -->
         <div class="logo">
-            <div class="logo-G"><a href="index.html">G</a></div>
-            <h1><a href="index.html">GourmeTech</a></h1>
+            <div class="logo-G" aria-hidden="true">G</div>
+            <p class="logo-nom"><a href="index.html" aria-label="GourmeTech — retour à l'accueil">GourmeTech</a></p>
         </div>
         <!-- nav -->
         <nav class="nav" aria-label="Navigation principale">
-            <ul>
+            <ul id="menu-principal">
                 <li><a href="index.html">Accueil</a></li>
                 <li><a href="ajouter.html">Ajouter une recette</a></li>
                 <li><a href="favoris.html">Mes favoris</a></li>
                 <li><a href="a-propos.html">À propos</a></li>
             </ul>
             <!-- thème sombre/clair -->
-            <button id="theme-toggle" class="theme-toggle" aria-label="Changer thème">
-                <span class="toggle-sun">☀️</span>
-                <span class="toggle-moon">🌙</span>
-                <span class="toggle-circle"></span>
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Activer le thème sombre" aria-pressed="false">
+                <span class="toggle-sun" aria-hidden="true">☀️</span>
+                <span class="toggle-moon" aria-hidden="true">🌙</span>
+                <span class="toggle-circle" aria-hidden="true"></span>
             </button>
             <!-- menu burger -->
-            <button class="burger-menu" id="burgerMenu" aria-label="Menu">
-                <span class="line-burger"></span>
-                <span class="line-burger"></span>
-                <span class="line-burger"></span>
+            <button type="button" class="burger-menu" id="burgerMenu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal">
+                <span class="line-burger" aria-hidden="true"></span>
+                <span class="line-burger" aria-hidden="true"></span>
+                <span class="line-burger" aria-hidden="true"></span>
             </button>
         </nav>
     </header>
-    <main>
+    <main id="contenu" tabindex="-1">
+        <h1 class="titre-page">Nos recettes culinaires</h1>
         <!-- recherche -->
         <div class="search">
             <form role="search">
-                <label for="recherche-recette"></label>
-                <input type="search" id="recherche-recette" placeholder="Rechercher une recette ...">
+                <label class="sr-only" for="recherche-recette">Rechercher une recette</label>
+                <input type="search" id="recherche-recette" name="recherche" autocomplete="off" placeholder="Rechercher une recette ...">
                 <button type="submit">Rechercher</button>
             </form>
             <div class="cards">
@@ -103,7 +107,7 @@
         </div>
         <!-- recettes (générées par JS depuis les données) -->
         <div class="container-recipe" id="liste-recettes"></div>
-        <p class="aucun-resultat" id="aucun-resultat" hidden>Aucune recette ne correspond à votre recherche. Essayez un autre mot ou décochez un filtre.</p>
+        <p class="aucun-resultat" id="aucun-resultat" role="status" hidden>Aucune recette ne correspond à votre recherche. Essayez un autre mot ou décochez un filtre.</p>
     </main>
     <!-- footer -->
     <footer>
@@ -111,7 +115,7 @@
         <div class="foot">
             <article>
                 <h2>Navigation</h2>
-                <nav>
+                <nav aria-label="Navigation du pied de page">
                     <a href="index.html">Accueil</a>
                     <a href="ajouter.html">Ajouter une recette</a>
                     <a href="favoris.html">Mes Favoris</a>
@@ -120,7 +124,7 @@
             </article>
             <article>
                 <h2>Informations légales</h2>
-                <nav>
+                <nav aria-label="Informations légales">
                     <a href="politique-confidentialite.html">Politique de confidentialité</a>
                     <a href="rgpd.html">RGPD</a>
                 </nav>

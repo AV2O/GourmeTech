@@ -2,21 +2,21 @@
 const RECETTES = [
   {
     id: "1", nom: "Tarte aux pommes", categorie: "dessert", temps: 60,
-    difficulte: "facile", personnes: 4, image: "assets/images/tarte_aux_pommes.jpg",
+    difficulte: "facile", personnes: 4, image: "assets/images/tarte-aux-pommes.svg",
     galerie: [{src: "https://www.la-ptitecocotte.fr/wp-content/uploads/2026/09/Tarte-aux-pommes-recette-de-maman-secrets-pour-une-pate-brisee-reussie-1024x683.jpg", legende: "Étape 1 : la pâte brisée et les pommes"}, {src: "https://lesrecettesdemelanie.com/wp-content/uploads/2020/04/tarte-pommes-58-les-recettes-de-melanie-photographie-culinaire-1600x1068.jpg", legende: "Étape 2 : les tranches de pommes disposées sur la pâte"}, {src: "https://www.les-castels.co.uk/fileadmin/_processed_/f/9/csm_tarte-aux-pommes-2-1024x683_604e3ea8ea.jpg", legende: "Étape 3 : la tarte dorée, prête à servir"}],
     ingredients: ["6 pommes (Golden ou Granny Smith)", "200 g de compote de pommes", "50 g de sucre de canne", "1 c. à café de cannelle en poudre", "1 pâte brisée"],
     etapes: ["Préchauffer le four à 180 °C (thermostat 6).", "Étaler la pâte brisée dans un moule à tarte et la piquer à la fourchette.", "Étaler la compote de pommes sur la pâte.", "Éplucher et couper les pommes en tranches fines, puis les disposer sur la compote.", "Saupoudrer de sucre et de cannelle.", "Enfourner 35 minutes jusqu'à ce que la pâte soit dorée.", "Laisser refroidir avant de servir."]
   },
   {
     id: "2", nom: "Ratatouille provençale", categorie: "plat", temps: 45,
-    difficulte: "moyen", personnes: 4, image: "assets/images/ratatouille.jpg",
+    difficulte: "moyen", personnes: 4, image: "assets/images/ratatouille.svg",
     galerie: [{src: "https://labelaure.fr/wp-content/uploads/2026/06/Decouvrez-la-recette-authentique-de-la-ratatouille-provencale-faite-maison-3.jpg", legende: "Étape 1 : les légumes du soleil préparés"}, {src: "https://recettesdeluxe.com/wp-content/uploads/2026/06/Ratatouille-traditionnelle.webp", legende: "Étape 2 : les légumes qui mijotent à feu doux"}, {src: "https://danslebol.fr/wp-content/uploads/2026/10/ddd.webp", legende: "Étape 3 : la ratatouille servie, bien fondante"}],
     ingredients: ["2 courgettes", "1 aubergine", "2 poivrons", "4 tomates", "1 oignon", "2 gousses d'ail", "Huile d'olive", "Herbes de Provence", "Sel et poivre"],
     etapes: ["Couper tous les légumes en dés réguliers.", "Faire revenir l'oignon et l'ail dans l'huile d'olive.", "Ajouter les poivrons et l'aubergine, cuire 10 minutes.", "Ajouter les courgettes et les tomates.", "Assaisonner, couvrir et laisser mijoter 25 minutes à feu doux.", "Servir chaud ou tiède."]
   },
   {
     id: "3", nom: "Velouté de potiron", categorie: "entree", temps: 30,
-    difficulte: "facile", personnes: 4, image: "assets/images/Veloute.jpg",
+    difficulte: "facile", personnes: 4, image: "assets/images/veloute-potiron.svg",
     galerie: [{src: "https://www.maspatule.com/blog/wp-content/uploads/2021/10/veloute-potimarron-1.jpg", legende: "Étape 1 : le potiron coupé en cubes"}, {src: "https://flexigourmet.fr/wp-content/uploads/2026/09/soupe-au-potiron-grand-mere-768x512.webp", legende: "Étape 2 : la cuisson dans le bouillon"}, {src: "https://foodandcuisine.com/wp-content/uploads/2025/11/1762906352-veloute-de-potiron-facile-recette-gourmande-et-rapide-1024x576.jpg", legende: "Étape 3 : le velouté mixé, servi bien chaud"}],
     ingredients: ["800 g de potiron", "1 oignon", "1 pomme de terre", "75 cl de bouillon de légumes", "10 cl de crème fraîche", "Sel, poivre et muscade"],
     etapes: ["Éplucher et couper le potiron et la pomme de terre en cubes.", "Faire revenir l'oignon émincé dans un peu de beurre.", "Ajouter les légumes et le bouillon.", "Cuire 20 minutes jusqu'à ce que le potiron soit tendre.", "Mixer finement, ajouter la crème et assaisonner.", "Servir bien chaud."]
@@ -75,11 +75,11 @@ function lireFavoris() {
 function carteRecette(r) {
   const estFavori = lireFavoris().includes(String(r.id));
   return `<article class="recipe" data-id="${r.id}" data-categorie="${r.categorie}" data-temps="${trancheTemps(r.temps)}" data-difficulte="${r.difficulte}">
-    <img src="${r.image}" alt="${echapper(r.nom)}">
-    <button class="favori-btn" aria-label="Ajouter aux favoris">${estFavori ? "❤️" : "🩶"}</button>
+    <img src="${r.image}" alt="Illustration : ${echapper(r.nom)}" width="800" height="600" loading="lazy">
+    <button type="button" class="favori-btn" data-nom="${echapper(r.nom)}" aria-pressed="${estFavori}" aria-label="${estFavori ? "Retirer" : "Ajouter"} ${echapper(r.nom)} ${estFavori ? "des" : "aux"} favoris"><span aria-hidden="true">${estFavori ? "❤️" : "🩶"}</span></button>
     <h2>${echapper(r.nom)}</h2>
     <div><p>${LIBELLES.categorie[r.categorie]}</p><p>${r.temps} min</p><p>${LIBELLES.difficulte[r.difficulte]}</p></div>
-    <a href="recette.html?id=${r.id}" title="Voir la recette complète : ${echapper(r.nom)}">Voir la recette</a>
+    <a href="recette.html?id=${r.id}" aria-label="Voir la recette : ${echapper(r.nom)}">Voir la recette</a>
   </article>`;
 }
 
@@ -88,12 +88,17 @@ function brancherCoeurs(zone, apresClic) {
     btn.addEventListener("click", function () {
       const id = String(this.closest(".recipe").dataset.id);
       let favoris = lireFavoris();
+      const nom = this.dataset.nom || "cette recette";
       if (favoris.includes(id)) {
         favoris = favoris.filter((x) => x !== id);
-        this.textContent = "🩶";
+        this.innerHTML = '<span aria-hidden="true">🩶</span>';
+        this.setAttribute("aria-pressed", "false");
+        this.setAttribute("aria-label", "Ajouter " + nom + " aux favoris");
       } else {
         favoris.push(id);
-        this.textContent = "❤️";
+        this.innerHTML = '<span aria-hidden="true">❤️</span>';
+        this.setAttribute("aria-pressed", "true");
+        this.setAttribute("aria-label", "Retirer " + nom + " des favoris");
       }
       localStorage.setItem("favoris", JSON.stringify(favoris));
       if (apresClic) apresClic();
@@ -106,10 +111,18 @@ document.addEventListener("DOMContentLoaded", function () {
   const body = document.body;
   const boutonTheme = document.getElementById("theme-toggle");
   if (localStorage.getItem("theme") === "dark") body.classList.add("dark");
+  function majBoutonTheme() {
+    if (!boutonTheme) return;
+    const sombre = body.classList.contains("dark");
+    boutonTheme.setAttribute("aria-pressed", String(sombre));
+    boutonTheme.setAttribute("aria-label", sombre ? "Activer le thème clair" : "Activer le thème sombre");
+  }
+  majBoutonTheme();
   if (boutonTheme) {
     boutonTheme.addEventListener("click", function () {
       body.classList.toggle("dark");
       localStorage.setItem("theme", body.classList.contains("dark") ? "dark" : "light");
+      majBoutonTheme();
     });
   }
 
@@ -117,9 +130,18 @@ document.addEventListener("DOMContentLoaded", function () {
   const burger = document.getElementById("burgerMenu");
   const menu = document.querySelector(".nav");
   if (burger && menu) {
+    function majBurger(ouvert) {
+      burger.classList.toggle("active", ouvert);
+      menu.classList.toggle("menu-open", ouvert);
+      burger.setAttribute("aria-expanded", String(ouvert));
+      burger.setAttribute("aria-label", ouvert ? "Fermer le menu" : "Ouvrir le menu");
+    }
     burger.addEventListener("click", function () {
-      burger.classList.toggle("active");
-      menu.classList.toggle("menu-open");
+      majBurger(!menu.classList.contains("menu-open"));
+    });
+    menu.querySelectorAll("ul a").forEach((lien) => lien.addEventListener("click", () => majBurger(false)));
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.classList.contains("menu-open")) { majBurger(false); burger.focus(); }
     });
   }
 
@@ -176,24 +198,24 @@ document.addEventListener("DOMContentLoaded", function () {
     const id = new URLSearchParams(window.location.search).get("id") || "1";
     const r = toutesRecettes().find((x) => String(x.id) === String(id));
     if (!r) {
-      fiche.innerHTML = `<div class="aucun-favori"><p>📭 Cette recette n'existe pas.</p><p><a href="index.html">← Retour à l'accueil</a></p></div>`;
+      fiche.innerHTML = `<div class="aucun-favori"><h1>Cette recette n'existe pas</h1><p>📭</p><p><a href="index.html">← Retour à l'accueil</a></p></div>`;
     } else {
       document.title = r.nom + " — GourmeTech";
       const estFavori = lireFavoris().includes(String(r.id));
       fiche.innerHTML = `<div class="container-recipe">
         <article class="recipe" data-id="${r.id}">
-          <img src="${r.image}" alt="${echapper(r.nom)}">
-          <button class="favori-btn" aria-label="Ajouter aux favoris">${estFavori ? "❤️" : "🩶"}</button>
-          <h2>${echapper(r.nom)}</h2>
+          <img src="${r.image}" alt="Illustration : ${echapper(r.nom)}" width="800" height="600">
+          <button type="button" class="favori-btn" data-nom="${echapper(r.nom)}" aria-pressed="${estFavori}" aria-label="${estFavori ? "Retirer" : "Ajouter"} ${echapper(r.nom)} ${estFavori ? "des" : "aux"} favoris"><span aria-hidden="true">${estFavori ? "❤️" : "🩶"}</span></button>
+          <h1>${echapper(r.nom)}</h1>
           <div><p>${LIBELLES.categorie[r.categorie]}</p><p>${r.temps} min</p><p>${LIBELLES.difficulte[r.difficulte]}</p><p>${r.personnes} pers.</p></div>
           <section class="notation">
-            <h3>Noter cette recette</h3>
-            <div class="etoiles stars-rating">
-              ${[1, 2, 3, 4, 5].map((n) => `<input type="radio" id="star${n}" name="note" value="${n}"><label for="star${n}">★</label>`).join("")}
+            <h2>Noter cette recette</h2>
+            <div class="etoiles stars-rating" role="radiogroup" aria-label="Votre note pour cette recette">
+              ${[1, 2, 3, 4, 5].map((n) => `<input type="radio" id="star${n}" name="note" value="${n}"><label for="star${n}"><span aria-hidden="true">★</span><span class="sr-only">${n} étoile${n > 1 ? "s" : ""} sur 5</span></label>`).join("")}
             </div>
             <p class="note-confirmation" id="note-confirmation" role="status"></p>
           </section>
-          <button class="btn-favori-fiche" id="btn-favori-fiche">${estFavori ? "Retirer des favoris" : "Ajouter aux favoris"}</button>
+          <button type="button" class="btn-favori-fiche" id="btn-favori-fiche">${estFavori ? "Retirer des favoris" : "Ajouter aux favoris"}</button>
         </article>
         <section class="ingredients"><h2>Ingrédients :</h2><ul>${r.ingredients.map((i) => `<li>${echapper(i)}</li>`).join("")}</ul></section>
         <section class="preparation"><h2>Préparation :</h2><ol>${r.etapes.map((e) => `<li>${echapper(e)}</li>`).join("")}</ol></section>
@@ -201,7 +223,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const galerie = document.getElementById("galerie-recette");
       if (galerie && Array.isArray(r.galerie) && r.galerie.length) {
         galerie.querySelector(".galery").innerHTML = r.galerie.map((g) =>
-          `<figure class="photo-cv"><img src="${g.src}" alt="${echapper(g.legende)}" loading="lazy" referrerpolicy="no-referrer"><figcaption>${echapper(g.legende)}</figcaption></figure>`).join("");
+          `<figure class="photo-cv"><img src="${g.src}" alt="" width="800" height="600" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').hidden=true"><figcaption>${echapper(g.legende)}</figcaption></figure>`).join("");
         galerie.hidden = false;
       }
 
@@ -263,8 +285,8 @@ document.addEventListener("DOMContentLoaded", function () {
       [[nom, "Nom obligatoire"], [temps, "Temps obligatoire"], [ingredients, "Ingrédients obligatoires"], [etapes, "Préparation obligatoire"]]
         .forEach(([champ, message]) => {
           const erreur = champ.parentNode.querySelector(".error");
-          if (!champ.value.trim()) { erreur.textContent = message; ok = false; }
-          else erreur.textContent = "";
+          if (!champ.value.trim()) { erreur.textContent = message; champ.setAttribute("aria-invalid", "true"); ok = false; }
+          else { erreur.textContent = ""; champ.removeAttribute("aria-invalid"); }
         });
       if (!ok) return;
 
@@ -297,10 +319,11 @@ document.addEventListener("DOMContentLoaded", function () {
       e.preventDefault();
       spans.forEach((span) => (span.textContent = ""));
       let ok = true;
-      if (!nom.value.trim()) { nom.parentNode.querySelector(".error").textContent = "Nom obligatoire"; ok = false; }
-      if (!email.value.trim()) { email.parentNode.querySelector(".error").textContent = "Email obligatoire"; ok = false; }
-      else if (!email.value.includes("@")) { email.parentNode.querySelector(".error").textContent = "Email invalide"; ok = false; }
-      if (!consent.checked) { consent.parentNode.querySelector(".error").textContent = "RGPD obligatoire"; ok = false; }
+      [nom, email, consent].forEach((champ) => champ.removeAttribute("aria-invalid"));
+      if (!nom.value.trim()) { nom.parentNode.querySelector(".error").textContent = "Nom obligatoire"; nom.setAttribute("aria-invalid", "true"); ok = false; }
+      if (!email.value.trim()) { email.parentNode.querySelector(".error").textContent = "Email obligatoire"; email.setAttribute("aria-invalid", "true"); ok = false; }
+      else if (!email.value.includes("@")) { email.parentNode.querySelector(".error").textContent = "Email invalide"; email.setAttribute("aria-invalid", "true"); ok = false; }
+      if (!consent.checked) { consent.parentNode.querySelector(".error").textContent = "RGPD obligatoire"; consent.setAttribute("aria-invalid", "true"); ok = false; }
       if (ok) {
         const data = new URLSearchParams(new FormData(form)).toString();
         fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: data })
