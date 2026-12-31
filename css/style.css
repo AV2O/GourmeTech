@@ -1506,3 +1506,18 @@ img,video{max-width:100%;height:auto}
 #form-ajout input,#form-ajout select,#form-ajout textarea{font-size:1.05rem;padding:14px 16px}
 
 .form-succes{color:#1a7f37;font-weight:600;margin-top:14px}
+
+/* ===== Pages légales RGPD / confidentialité ===== */
+.page-legale{flex:1 0 auto;width:100%;padding:120px 20px 60px}
+.legale-contenu{max-width:820px;margin:0 auto;line-height:1.7}
+.legale-contenu h1{margin:10px 0 6px}
+.legale-contenu h2{margin:30px 0 8px}
+.legale-contenu p,.legale-contenu li{margin:0 0 12px}
+.legale-date{opacity:.7}
+.liens-legaux{text-align:center;font-size:.9rem;margin:8px 0}
+.liens-legaux a{text-decoration:underline}
+.form-group.checkbox,.form-checkbox{display:flex;align-items:flex-start;gap:10px}
+.form-group.checkbox input[type="checkbox"],.form-checkbox input[type="checkbox"]{width:16px;height:16px;min-width:16px;margin-top:4px;cursor:pointer}
+.form-group.checkbox label,.form-checkbox label{font-size:.95rem;line-height:1.45;cursor:pointer}
+@media(max-width:767px){.page-legale{padding:100px 16px 40px}.legale-contenu h1{font-size:1.6rem}.legale-contenu h2{font-size:1.25rem}}
+@media(min-width:768px) and (max-width:1023px){.page-legale{padding:110px 24px 50px}}
