@@ -1530,3 +1530,9 @@ footer>p{text-align:center}
 .form-group.checkbox input[type="checkbox"]{width:16px;height:16px;min-width:16px;margin-top:4px;flex-shrink:0}
 .form-group.checkbox label{flex:1;min-width:0;line-height:1.5;overflow-wrap:break-word}
 .form-group.checkbox .error{flex-basis:100%}
+
+/* Footer propre et compact */
+footer{padding:26px 20px 16px}
+footer .foot{gap:20px;margin-bottom:12px}
+footer>p{margin:4px 0}
+footer hr{margin:12px 0}
